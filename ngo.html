@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NGO Selection - Waseela Umeed</title>
+
+<style>
+
+body{
+  margin:0;
+  font-family:Arial;
+  background:#f5f7f6;
+}
+
+/* HEADER */
+
+.header{
+  background:#1b8f4c;
+  color:white;
+  text-align:center;
+  padding:25px;
+  box-shadow:0 3px 10px rgba(0,0,0,0.2);
+}
+
+.header h1{
+  margin:0;
+  font-size:32px;
+}
+
+.header p{
+  margin-top:8px;
+  font-size:15px;
+}
+
+/* CONTAINER */
+
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:25px;
+}
+
+/* CARD */
+
+.card{
+  background:white;
+  border-radius:14px;
+  padding:20px;
+  margin-bottom:20px;
+  box-shadow:0 4px 14px rgba(0,0,0,0.08);
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-4px);
+}
+
+/* LEFT */
+
+.info{
+  flex:2;
+}
+
+.info h3{
+  margin:0;
+  font-size:20px;
+  color:#1b8f4c;
+}
+
+.info p{
+  margin:6px 0 0;
+  font-size:14px;
+  color:#666;
+}
+
+/* RIGHT */
+
+.actions{
+  flex:1;
+  display:flex;
+  justify-content:flex-end;
+  gap:12px;
+}
+
+/* BUTTON */
+
+button{
+  padding:12px 16px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+  transition:0.3s;
+  font-size:14px;
+}
+
+/* TRUST */
+
+.trust{
+  background:#ffb300;
+  color:black;
+}
+
+.trust:hover{
+  background:#e09d00;
+}
+
+/* DONATE */
+
+.donate{
+  background:#1b8f4c;
+  color:white;
+}
+
+.donate:hover{
+  background:#146c39;
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+  .card{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .actions{
+    width:100%;
+    justify-content:space-between;
+  }
+
+  button{
+    flex:1;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+
+  <h1>🌿 Select NGO Which You Want To Give Donation</h1>
+
+  <p>Support trusted organizations and help communities in need.</p>
+
+</div>
+
+<!-- NGO LIST -->
+
+<div class="container">
+
+<!-- NGO 1 -->
+
+<div class="card">
+
+  <div class="info">
+    <h3>Prevention of Blindness</h3>
+    <p>Health support organization</p>
+  </div>
+
+  <div class="actions">
+    <button class="trust" onclick="trustPage(
+      'Prevention of Blindness',
+      'Founded in 1998 to support blind and visually impaired individuals through free eye camps and medical support.',
+      'Pakistan',
+      'More than 50,000 people'
+    )">Trust</button>
+
+    <button class="donate" onclick="donate('Prevention of Blindness')">Donate</button>
+  </div>
+
+</div>
+
+<!-- NGO 2 -->
+
+<div class="card">
+
+  <div class="info">
+    <h3>Al Fatah Foundation</h3>
+    <p>Environmental development</p>
+  </div>
+
+  <div class="actions">
+
+    <button class="trust" onclick="trustPage(
+      'Al Fatah Foundation',
+      'Works on environmental protection, plantation drives, and clean water projects.',
+      'Islamabad, Pakistan',
+      'Over 30,000 families'
+    )">Trust</button>
+
+    <button class="donate" onclick="donate('Al Fatah Foundation')">Donate</button>
+
+  </div>
+
+</div>
+
+<!-- NGO 3 -->
+
+<div class="card">
+
+  <div class="info">
+    <h3>Global Care Foundation</h3>
+    <p>Humanitarian aid services</p>
+  </div>
+
+  <div class="actions">
+
+    <button class="trust" onclick="trustPage(
+      'Global Care Foundation',
+      'Provides food, shelter, education, and emergency aid to needy communities.',
+      'Lahore, Pakistan',
+      'More than 100,000 people'
+    )">Trust</button>
+
+    <button class="donate" onclick="donate('Global Care Foundation')">Donate</button>
+
+  </div>
+
+</div>
+
+<!-- NGO 4 -->
+
+<div class="card">
+
+  <div class="info">
+    <h3>Hayyat Foundation</h3>
+    <p>Social welfare services</p>
+  </div>
+
+  <div class="actions">
+
+    <button class="trust" onclick="trustPage(
+      'Hayyat Foundation',
+      'Supports poor families with food, healthcare, and educational assistance.',
+      'Karachi, Pakistan',
+      'Over 70,000 people'
+    )">Trust</button>
+
+    <button class="donate" onclick="donate('Hayyat Foundation')">Donate</button>
+
+  </div>
+
+</div>
+
+<!-- NGO 5 -->
+
+<div class="card">
+
+  <div class="info">
+    <h3>Smile Foundation</h3>
+    <p>Social welfare</p>
+  </div>
+
+  <div class="actions">
+
+    <button class="trust" onclick="trustPage(
+      'Smile Foundation',
+      'Dedicated to child welfare, women support, and education projects.',
+      'Punjab, Pakistan',
+      'Over 40,000 children and families'
+    )">Trust</button>
+
+    <button class="donate" onclick="donate('Smile Foundation')">Donate</button>
+
+  </div>
+
+</div>
+
+</div>
+
+<script>
+
+/* DONATE BUTTON */
+
+function donate(ngo){
+
+  alert("Opening donation page for: " + ngo);
+
+  window.location.href = "Donate.html";
+}
+
+/* TRUST PAGE */
+
+function trustPage(name, overview, origin, helped){
+
+  // SAVE NGO DATA
+  localStorage.setItem("ngoName", name);
+  localStorage.setItem("ngoOverview", overview);
+  localStorage.setItem("ngoOrigin", origin);
+  localStorage.setItem("ngoHelped", helped);
+
+  // CREATE NEW PAGE
+  window.location.href = "trust.html";
+}
+
+</script>
+
+</body>
+</html>
